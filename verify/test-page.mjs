@@ -60,7 +60,7 @@ const srv = createServer((req, res) => {
 });
 await new Promise((r) => srv.listen(0, r));
 const base = "http://127.0.0.1:" + srv.address().port + "/";
-const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--headless=new"] });
+const br = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--headless=new"] });
 
 const bad = [], errs = [];
 let checks = 0;

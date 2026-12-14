@@ -48,7 +48,7 @@ function server(plant) {
   return new Promise((r) => srv.listen(0, () => r(srv)));
 }
 
-const br = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--headless=new"] });
+const br = await chromium.launch({ executablePath: process.env.CHROME || "/opt/pw-browsers/chromium", args: ["--headless=new"] });
 
 async function run(plant) {
   if (plant) { const src = readFileSync(join(ROOT, plant[1].startsWith("[hidden]") ? "css/styles.css" : "pages/flashcards.html"), "utf8"); if (src.indexOf(plant[1]) < 0) throw new Error("plant not found in the page: " + plant[0]); }

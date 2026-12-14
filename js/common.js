@@ -48,6 +48,45 @@ function formatTime(totalSeconds) {
   return `${m}:${String(r).padStart(2, "0")}`;
 }
 
+/* The toast never sits on words or a control (14 December 2026). It was
+   pinned to the bottom of the window, so on Flashcards "Deck shuffled" lay
+   over "Show my lists", and "Lists cleared" over "Clear my lists", for the
+   two seconds a student was looking there. Now it tries the bottom, then
+   the top, then just under the top bar, and takes the first spot that
+   covers nothing; if every spot covers something, the one covering least.
+   It looks again once the page settles and whenever the page scrolls. */
+function placeToast(el) {
+  const spots = [["bottom", "22px"], ["top", "12px"], ["top", "68px"]];
+  let best = null;
+  for (const [side, gap] of spots) {
+    el.style.top = side === "top" ? gap : "auto";
+    el.style.bottom = side === "bottom" ? gap : "auto";
+    const n = toastCovers(el);
+    if (!best || n < best.n) best = { side, gap, n };
+    if (!n) break;
+  }
+  el.style.top = best.side === "top" ? best.gap : "auto";
+  el.style.bottom = best.side === "bottom" ? best.gap : "auto";
+}
+
+/* How many of a grid of points across the toast (and the 20px it slides
+   through as it shows) land on a control or on an element's own words. */
+function toastCovers(el) {
+  const r = el.getBoundingClientRect();
+  const CONTROL = "a, button, input, select, textarea, label, summary, [role=button], [tabindex]";
+  let n = 0;
+  for (let i = 0; i <= 6; i++) {
+    for (let j = 0; j <= 3; j++) {
+      const x = r.left + (r.width * i) / 6, y = r.top - 20 + ((r.height + 40) * j) / 3;
+      const hit = document.elementsFromPoint(x, y).some((m) => m !== el && !el.contains(m) &&
+        m !== document.body && m !== document.documentElement &&
+        (m.matches(CONTROL) || [...m.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())));
+      if (hit) n++;
+    }
+  }
+  return n;
+}
+
 function showToast(message) {
   let el = document.getElementById("app-toast");
   if (!el) {
@@ -55,9 +94,19 @@ function showToast(message) {
     el.id = "app-toast";
     el.className = "toast";
     document.body.appendChild(el);
+    // while it shows, a scroll moves the page under it: it finds a clear spot again (one look a frame)
+    let queued = false;
+    window.addEventListener("scroll", () => {
+      if (queued || !el.classList.contains("show")) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; placeToast(el); });
+    }, { passive: true });
   }
   el.textContent = message;
+  placeToast(el);
   el.classList.add("show");
+  // and again once the page settles: a handler that moves focus after its message (Clear my lists) scrolls the page
+  requestAnimationFrame(() => requestAnimationFrame(() => placeToast(el)));
   clearTimeout(el._hideTimer);
   el._hideTimer = setTimeout(() => el.classList.remove("show"), 1800);
 }

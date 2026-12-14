@@ -43,7 +43,7 @@ await new Promise(r => srv.listen(0, r));
 const base = "http://127.0.0.1:" + srv.address().port + "/";
 
 const br = await chromium.launch({
-  executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  executablePath: process.env.CHROME || "/opt/pw-browsers/chromium",
   args: ["--headless=new", "--use-gl=swiftshader", "--enable-unsafe-swiftshader"]
 });
 

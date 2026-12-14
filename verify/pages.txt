@@ -1,0 +1,6 @@
+index.html
+pages/flashcards.html
+pages/match.html
+pages/memory.html
+pages/test.html
+pages/blitz.html

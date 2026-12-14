@@ -161,6 +161,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* the sky is fixed to the window; under it the page is the sky's deepest shade, not the browser's white (14 December 2026) */
+  background: var(--sky-bot);
 }
 
 body {
@@ -365,7 +367,7 @@ body::after {
   color: var(--ink);
 }
 
-footer.site-footer {
+.site-footer {
   text-align: center;
   color: var(--ink-soft);
   font-size: 0.8rem;
@@ -374,7 +376,7 @@ footer.site-footer {
   line-height: 1.6;
 }
 
-footer.site-footer a {
+.site-footer a {
   color: var(--ink-soft);
 }
 
@@ -966,6 +968,14 @@ footer.site-footer a {
   text-align: center;
   color: var(--ink-soft);
   font-size: 0.9rem;
+  /* on the ghost buttons' plate (14 December 2026): the sky is fixed to the window and deepest at its foot, where the
+     Flashcards keyboard note sat at 6.71:1 */
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ghost-bg);
 }
 
 /* ---------- Mobile ---------- */

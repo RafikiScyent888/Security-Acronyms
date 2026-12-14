@@ -16,11 +16,11 @@ The main page uses a sky-blue canvas. Each tile has its own themed color:
 
 | Tile | Theme | Colors |
 | --- | --- | --- |
-| Flashcards | Green | `#34d399 → #059669` |
+| Flashcards | Green | `#065f46 → #064e3b` |
 | Match | Sun | `#ffd166 → #f59e0b` |
-| Memory | Dark storm cloud | `#64748b → #1e293b` |
-| Test | Fire | `#fb923c → #dc2626` |
-| Blitz | Lightning | `#fef08a → #7c3aed` |
+| Memory | Dark storm cloud | `#475569 → #1e293b` |
+| Test | Fire | `#991b1b → #7f1d1d` |
+| Blitz | Lightning | `#fef08a → #c4b5fd` |
 
 ### Games
 

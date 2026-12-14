@@ -44,7 +44,21 @@
 (function (global) {
   "use strict";
 
-  var KEY = "secacr:theme";
+  /* ONE KEY FOR THE WHOLE PROGRAM, DELIBERATELY.
+
+     These sites are all served from the same GitHub Pages origin, so
+     they share local storage. A student who chooses light on the
+     Security+ acronyms should not have to choose it again on CySA+, or
+     on any other tile. One choice, honoured everywhere.
+
+     If a site ever moves to its own domain the key simply stops being
+     shared and the toggle behaves as a per-site one, so there is no way
+     for this to break.
+
+     Until 14 December 2026 this site kept its own key; a choice saved
+     under it is still read when the program's key holds nothing. */
+  var KEY = "cwp:theme";
+  var OLD_KEY = "secacr:theme";
   var LIGHT = "light";
   var DARK = "dark";
 
@@ -61,7 +75,7 @@
 
   function read() {
     var v = null;
-    try { v = global.localStorage.getItem(KEY); } catch (e) { v = null; }
+    try { v = global.localStorage.getItem(KEY); if (v == null) v = global.localStorage.getItem(OLD_KEY); } catch (e) { v = null; }
     return (v === LIGHT || v === DARK) ? v : null;
   }
 
